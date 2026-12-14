@@ -529,7 +529,7 @@ if (!is.null(config$interaction)) {
   risks.itxn = get("risks.itxn")
   
   for (ab in config$interaction) {
-    tmp = trim(strsplit(ab, " *\\* *")[[1]])
+    tmp = trimws(strsplit(ab, " *\\* *")[[1]])
     aold = tmp[1]
     bold = tmp[2]
     a = paste0("Day", tpeak, aold)

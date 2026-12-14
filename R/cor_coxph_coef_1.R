@@ -645,7 +645,7 @@ cor_coxph_coef_1 = function(
       for (i in 1:2) {
         # 1: per SD; 2: per 10-fold
         a.tmp=a
-        aa=trim(strsplit(a, "\\+")[[1]])
+        aa=trimws(strsplit(a, "\\+")[[1]])
         for (x in aa[!contain(aa, "\\*")]) {
           # replace every variable with Day210x, with or without scale
           a.tmp=gsub(x, paste0(if(i==1) "scale","(Day",tpeak,x,")"), a.tmp) 
@@ -793,7 +793,7 @@ cor_coxph_coef_1 = function(
     if(verbose) cat("Interaction models Cox models\n")    
     itxn.pvals=c()      
     for (ab in config$interaction) {
-      tmp=trim(strsplit(ab, " *\\* *")[[1]])
+      tmp=trimws(strsplit(ab, " *\\* *")[[1]])
       aold=tmp[1]
       bold=tmp[2]            
       a=paste0("Day",tpeak,aold)
